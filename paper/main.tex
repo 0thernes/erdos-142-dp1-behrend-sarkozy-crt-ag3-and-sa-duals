@@ -1,0 +1,523 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,placeins,xcolor,microtype}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do_\do.}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\SA}{\mathrm{SA}}
+\newcommand{\Las}{\mathrm{Lasserre}}
+
+\title[DP1 Behrend, S\'ark\"ozy CRT, AG(3,p) Cones, and SA--Lasserre Barriers]{%
+  Curvature-Sound DP1 Behrend Bounds, Zero-Mathlib Interval-Moment CRT
+  S\'ark\"ozy Amplification, \texorpdfstring{$\AG(3,p)$}{AG(3,p)} Non-Isomorphism \& Two-Apex Cones,
+  and Sherali--Adams vs.\ Lasserre-1 Barriers}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Archive ID: \code{0TH-2026-106} (Results \code{R365}--\code{R368}).
+Repository: \url{https://github.com/0thernes/erdos-142-dp1-behrend-sarkozy-crt-ag3-and-sa-duals}.
+Status: Not peer reviewed. AI coding and proof-engineering tools were used under human direction;
+every formal theorem is checked independently by Lean~4.36.0 (\code{leanchecker --fresh}) and an
+AST zero-float exact rational oracle.}
+
+\subjclass[2020]{Primary 11B25, 11B30; Secondary 51E21, 90C22, 68V15}
+\keywords{Behrend construction, arithmetic progressions, Furstenberg--S\'ark\"ozy theorem,
+Chinese remainder theorem, finite affine geometry, blocking sets, Sherali--Adams hierarchy,
+Lasserre hierarchy, Lean 4}
+
+\emergencystretch=3em
+
+\begin{document}
+
+\begin{abstract}
+We present four zero-overlap, zero-Mathlib machine-checked mathematical pillars formalized in
+Lean~4.36.0 (\code{autoImplicit = false}, \code{warningAsError = true}, zero \code{sorry},
+zero \code{admit}, zero \code{native_decide}, zero custom axioms; all 66 audited declarations
+strictly within $\{\mathrm{propext},\allowbreak \mathrm{Classical.choice},\allowbreak \mathrm{Quot.sound}\}$ and independently
+re-checked by \code{leanchecker --fresh}) paired with an AST-verified zero-float, zero-\code{ast.Div}
+exact rational Python oracle.
+First (\code{R365}), we introduce a $453$-knot curvature-sound piecewise-linear (\code{DP1})
+sub-eigenvector certification for the drop-state affine Behrend operator---$530\times$ smaller than
+prior $240{,}000$-bin piecewise-constant (\code{DP0}) grids---pure-kernel certifying
+$\lambda_{\mathrm{cert}} = 5605769/10^{7}$ and establishing
+$C_2 = \sqrt{8\log_2(1/\lambda_{\mathrm{cert}})} < 2.584595^\star < 2.584613^\star$, strictly
+improving prior community Behrend affine-subfamily benchmarks, alongside exact rational
+secant/trapezoidal curvature bounds, convex drop-state potentials without \code{Real.exp}, and
+Behrend Euclidean-sphere $3$-AP-free extraction.
+Second (\code{R366}), we give a complete zero-Mathlib Lean~4 formalization of the Interval-Moment
+CRT amplification framework for Furstenberg--S\'ark\"ozy square-difference-free sets (rank reversal,
+interval rounding, additive-height CRT gluing, square-base word iteration, all-prime Paley
+free-digit lifts, pure-$\NN$ exponential-over-polynomial domination, and unconditional amplification
+to every $N \ge 1$), plus pure-kernel verification of six Paley prime chains ($3, 7, 11, 31, 59, 103$),
+a $32$-leaf depth-$4$ binary first-return dictionary ($193$ exact $2$-adic edges;
+$\alpha = 0.75336 > 0.7531$), and the $9$-component $0.7580765968129^\star$ rational budget surplus.
+Third (\code{R367}), we prove unconditionally for all odd primes $p$ the quadratic non-residue product
+law and R\'edei's projective triangle blocking theorem ($|T|=3(p+1)/2$), prove for all primes $p$
+both the Single-Apex $2$-Blocker Cone and Two-Apex Disjoint Cone blocking theorems in $\AG(3,p)$,
+prove in pure kernel that two maximum-known $228$-point line-free sets in $\AG(3,7)$
+(\code{Elliptic(8)} and \code{Torus(1,2,-1)}) are \emph{non-isomorphic under the full affine group
+$\AGL(3,7)$} via an affine-plane intersection invariant ($\ge 26$ versus $18$), and certify
+$\AG(3,11) = 1{,}020$, $\AG(3,13) = 1{,}744$, and a $38$-point $2$-fold blocking set in $\PG(2,13)$
+($38 < 39$, lifting to a $1{,}740$-point cone).
+Fourth (\code{R368}), we determine exact primal and dual values of $\SA_1$, $\SA_2$, and $\Las_1$
+on every $2$-$(N,k,\lambda)$ design, proving the universal numerator-$1$ gap identity
+$\frac{(k-1)^2}{k^2-k+1} - \frac{k-2}{k-1} = \frac{1}{(k-1)(k^2-k+1)}$, exact threshold sharpness
+$\Las_1 < \SA_2 < \SA_1 \iff N > k^2-k+1$ (with equality on the Fano plane $N=7, k=3$ and reversal
+at $N=6$), a constant-density integrality-gap barrier, and an all-prime $p \ge 5$ separation for
+$(p-1)$-APs in $\FF_p^2$.
+We explicitly maintain honest verification boundaries: Erd\H{o}s Problem~\#142, the exact asymptotic
+Behrend constant $C_2$, the Furstenberg--S\'ark\"ozy power-saving conjecture, and exact maxima in
+$\AG(3,p)$ ($p \ge 7$) remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Scope}
+\label{sec:intro}
+
+Additive combinatorics around Erd\H{o}s Problem~\#142 and Szemer\'edi's theorem~\cite{Szemeredi1975}
+splits into four tightly linked battlegrounds:
+(i) sharp lower bounds for $3$-AP-free subsets $r_3(N)$ refining Behrend's sphere
+construction~\cite{Behrend1946,Elkin2011,GreenWolf2010} against Kelley--Meka's quasipolynomial
+upper bound~\cite{KelleyMeka2023};
+(ii) explicit lower-bound exponents for square-difference-free subsets in the
+Furstenberg--S\'ark\"ozy problem~\cite{Furstenberg1977,Sarkozy1978,Ruzsa1984};
+(iii) line-free subsets and affine/projective blocking sets in $\AG(3,p)$ and
+$\PG(2,p)$~\cite{Blokhuis1994,BallBlokhuis1996,ElsholtzFuhrerFuredi2023,Kovacs2026}; and
+(iv) lift-and-project LP/SDP hierarchy limits ($\SA_1, \SA_2, \Las_1$)~\cite{SheraliAdams1990,Lasserre2001}
+on $k$-AP and affine-line hypergraphs.
+
+Across all four fronts, human preprints and numerical explorations frequently leave critical
+gaps: gigantic piecewise-constant grids relying on floating-point arithmetic, unformalized CRT
+amplification chains, unverified symmetry-reduced finite-geometry searches, and unproved folklore
+separations between Sherali--Adams and Lasserre relaxations.
+In this paper (Archive ID~\code{0TH-2026-106}, Results \code{R365}--\code{R368}), we close these
+gaps with a single, self-contained, zero-Mathlib Lean~4.36.0 repository (\code{Wave8Crowns}) where
+every rational inequality, combinatorial witness, and algebraic identity is verified inside the
+trusted Lean kernel without \code{native_decide}, \code{sorry}, or custom axioms, and independently
+replayed by a zero-float, zero-\code{ast.Div} Python oracle.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the four machine-checked pillars (\code{R365}--\code{R368}) and verification boundaries.}
+\label{tab:summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{0.12\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
+\toprule
+ID & Target & Lean~4.36.0 Module(s) & Headline Verified Result \& Scope Boundary \\
+\midrule
+\code{R365} & \code{M09} (Behrend) & \code{DropAffineCertData}, \code{DropAffineDP1Behrend} &
+  $453$-knot \code{DP1} cert: $\lambda = 5605769/10^7$, $C_2 < 2.584595^\star < 2.584613^\star$; exact \code{QRat} curvature \& shell extraction. Continuum $r_3(N)$ limit cited. \\
+\addlinespace[4pt]
+\code{R366} & \code{M30} (S\'ark\"ozy) & \code{SarkozyIntervalMomentCRT} &
+  Complete zero-Mathlib CRT amplification framework (\code{lem:reverse}--\code{thm:criterion}), 6 Paley chains, $32$-leaf dict ($\alpha = 0.75336 > 0.7531$), \& $9$-comp surplus. \\
+\addlinespace[4pt]
+\code{R367} & \code{M17} ($\AG(3,p)$) & \code{AG3WitnessData}, \code{AG3EllipticAndTwoApexCones} &
+  $\forall$ odd prime $p$ R\'edei triangle; $\forall p$ $2$-apex cone; $\AG(3,7)$ $228$-pt $\AGL(3,7)$ non-isomorphism; $\AG(3,11)=1020$, $\AG(3,13)=1744$, $\PG(2,13)$ $38$-pt. \\
+\addlinespace[4pt]
+\code{R368} & \code{B23} (LP/SDP) & \code{SheraliAdamsLasserre} \code{HierarchyFp} &
+  Exact $\SA_1,\SA_2,\Las_1$ on all $2$-$(N,k,\lambda)$ designs; gap $\frac{1}{(k-1)(k^2-k+1)}$; sharp $N > k^2-k+1$; $\forall p \ge 5$ $\FF_p^2$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Honest Epistemic Boundaries]
+This work retires $0$ of the grand open conjectures in additive combinatorics: Erd\H{o}s
+Problem~\#142 ($\sum_{a\in A} 1/a = \infty \implies k$-APs), the exact asymptotic Behrend
+constant $C_2$, the Furstenberg--S\'ark\"ozy power-saving conjecture, higher-round $\mathrm{SOS}_r$
+($r \ge 2$) tightness, and exact maximum line-free sets in $\AG(3,p)$ for $p \ge 7$ remain
+explicitly open. Within Pillar~1, Lean checks the complete finite-grid \code{DP1} rational
+sub-eigenvector certificate, curvature lemmas, convex rational potentials, shell extraction, and
+$\log_2$ separation; the classical passage from a continuous drop-state sub-eigenfunction to
+asymptotic $r_3(N)$ follows the published Elkin--Green--Wolf continuous-limit
+reduction~\cite{Elkin2011,GreenWolf2010}. Within Pillar~2, the $9$-component theorem certifies the
+exact rational budget surplus ($> 0.7580765968129$), whereas full precedence verification is
+pure-kernel certified on the $7$-component instantiation ($\alpha = 0.75336$).
+\end{remark}
+
+\FloatBarrier
+
+\section{Pillar 1 (R365): Curvature-Sound DP1 Drop-Affine Behrend Certification}
+\label{sec:pillar1}
+
+Behrend's sphere construction~\cite{Behrend1946} yields $r_3(N) \ge N \exp(-C \sqrt{\log_2 N})$
+with $C = \sqrt{8} \approx 2.828427$, refined by Elkin~\cite{Elkin2011} and Green--Wolf~\cite{GreenWolf2010}.
+Recent affine-subfamily drop-state transfer operators (with drop threshold $\mathrm{drop}_w = 1/8$)
+reduce upper bounds on the asymptotic exponent $C_2 = \sqrt{8 \log_2(1/\lambda)}$ to certifying a
+continuous positive sub-eigenfunction $(f_L, f_H)$ of the drop-state integral operator with rate
+$\lambda > 0$. Previous formalizations relied on piecewise-constant (\code{DP0}) discretizations
+requiring up to $240{,}000$ bins to achieve $\lambda = 140143/250000 = 0.560572$
+($C_2 \approx 2.58461356$).
+
+\subsection{Exact Rational Curvature and Potential Infrastructure}
+To eliminate both floating-point approximation and Mathlib's \code{Real.exp}, we construct in
+\code{Wave8Crowns/ExactRat.lean} and \code{Wave8Crowns/DropAffineDP1Behrend.lean} an exact rational
+type \code{QRat} and prove the following analytic primitives purely algebraically.
+
+\begin{theorem}[Quadratic Secant, Trapezoidal, and Hyperbola Dominance]
+\label{thm:p1_curv}
+For all $c_0, c_1, c_2, M, t \in \QQ$ with $0 \le t \le 1$ and $c_2 \le M$:
+\begin{enumerate}[label=(\alph*)]
+  \item (\code{quadratic_secant_curvature_bound}) For $q(t) = c_0 + c_1 t + c_2 t^2$,
+    \[
+      (1-t)\,q(0) + t\,q(1) - q(t) = c_2\,t(1-t) \le M\,t(1-t) \le \frac{M}{4}.
+    \]
+  \item (\code{trapezoidal_quadratic_curvature_bound}) The exact midpoint/trapezoidal quadrature
+    defect satisfies
+    \[
+      \frac{q(0) + q(1)}{2} - \left(c_0 + \frac{c_1}{2} + \frac{c_2}{3}\right) = \frac{c_2}{6} \le \frac{M}{6}.
+    \]
+  \item (\code{notch_hyperbola_tangent_dominates}) For all $w, w_m > 0$ and $x, y \in \QQ$ with
+    $x\,w = 1$ and $y\,w_m = 1$,
+    \[
+      x \ge y - y^2 (w - w_m).
+    \]
+  \item (\code{qRatEnv_convex}, \code{qRatEnv_pos}, \code{pRatPot_convex}) Replacing exponential
+    weights by exact integer powers $B^j$ and $4^{-k}$, the rational envelope \code{qRatEnv} is
+    strictly positive and midpoint-convex, and the multi-level notch hinge potential \code{pRatPot}
+    is jointly midpoint-convex in $(w, t)$.
+  \item (\code{behrend_shell_3ap_free_extraction}) For every finite list $W \subset \NN$ and
+    integer potential $\Phi : \NN \to \{0,\dots,M-1\}$ such that no non-trivial $3$-AP
+    $x + z = 2y$ ($x \ne z$) in $W$ satisfies $\Phi(x) + \Phi(z) = 2\Phi(y)$, there exists a shell
+    $s < M$ whose extracted subset $T = \{x \in W : \Phi(x) = s\}$ is strictly $3$-AP-free and
+    satisfies $|W| \le M\,|T|$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Pure-Kernel 453-Knot DP1 Crown Takeover}
+By upgrading the discretization from piecewise-constant (\code{DP0}) to piecewise-linear (\code{DP1})
+with curvature-sound trapezoidal and hyperbolic tangent envelopes, we collapse the grid size by
+$530\times$ while strictly improving $\lambda$. All knots are compiled into $O(\log n)$-depth
+binary trees (\code{ITree}, \code{RTree}) in \code{Wave8Crowns/DropAffineCertData.lean} and checked
+by structurally recursive balanced divide-and-conquer (\code{by decide}, zero \code{native_decide}).
+
+\begin{theorem}[Pure-Kernel \code{M09} \code{DP1} Crown Takeover; \code{m09_sovereign_crown_takeover}]
+\label{thm:p1_crown}
+At grid resolution $K = 320$ ($179$ low-state knots and $274$ high-state knots; $453$ knots total)
+and auxiliary grid $K_{\mathrm{aux}} = 640$, the pure-kernel predicates \code{checkPrefs},
+\code{checkSkylineAndState}, \code{checkPartitions}, \code{checkAllL}, \code{checkAllH}, and
+\code{checkFG} all evaluate to \code{true} at
+\[
+  \lambda_{\mathrm{cert}} = \frac{5605769}{10000000} = 0.5605769.
+\]
+Moreover, using a rigorous $16$-term rational $\operatorname{atanh}$ series with geometric tail bound
+(\code{m09_log2_strictly_beats_cir2026_and_sb2026}),
+\[
+  C_2(\lambda_{\mathrm{cert}})
+  = \sqrt{8\log_2\!\left(\frac{1}{\lambda_{\mathrm{cert}}}\right)}
+  < 2.584595^\star
+  < 2.584613^\star
+  < C_2\!\left(\frac{140143}{250000}\right)
+  < 2.585685^\star,
+\]
+strictly improving both the $240{,}000$-bin \code{DP0} benchmark ($2.58461356^\star$) and the
+prior $2.585685^\star$ benchmark.
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar 2 (R366): Zero-Mathlib Interval-Moment CRT S\'ark\"ozy Framework}
+\label{sec:pillar2}
+
+Let $D(N)$ denote the maximum size of a subset $A \subseteq [0, N)$ containing no two elements
+differing by a nonzero square ($x + t^2 \ne y$ for all $t > 0$). Furstenberg~\cite{Furstenberg1977}
+and S\'ark\"ozy~\cite{Sarkozy1978} proved $D(N) = o(N)$, while Ruzsa~\cite{Ruzsa1984} pioneered
+polynomial lower bounds $D(N) \ge c\,N^\alpha$ via modular constructions modulo square-free/square
+bases. In \code{Wave8Crowns/SarkozyIntervalMomentCRT.lean}, we formalize the complete
+Interval-Moment CRT amplification pipeline purely over $\NN$ and $\ZZ$ with zero Mathlib imports.
+
+\begin{definition}[Ranked and Ordered-Interval Alphabets]
+A \emph{ranked alphabet} modulo $b > 1$ of height $h > 0$ (\code{RankedAlphabet b}) consists of a
+duplicate-free list $S \subseteq [0, b)$ and a rank function $r : \NN \to [0, h)$ such that for all
+$x, y \in S$ with $y \ne x$ and all $t \in \NN$, $(x + t^2) \bmod b = y \implies r(x) < r(y)$.
+An \emph{ordered-interval alphabet} (\code{OrderedIntervalAlphabet b D}) assigns each $x \in S$ an
+interval $[a(x), a(x) + w(x)) \subseteq [0, D]$ ($w(x) > 0$) such that every nonzero square jump
+$(x + t^2) \bmod b = y$ forces $a(x) + w(x) \le a(y)$.
+\end{definition}
+
+\begin{theorem}[Complete Zero-Mathlib Interval-Moment CRT Pipeline]
+\label{thm:p2_crt}
+Every step of the CRT amplification architecture holds unconditionally in Lean~4 core:
+\begin{enumerate}[label=(\alph*)]
+  \item (\code{reverse_rank_sqdiff_free}) Mapping $x \mapsto x + b(h - 1 - r(x))$ turns any
+    \code{RankedAlphabet b} into a literal square-difference-free subset $T \subseteq [0, b h)$
+    of exact size $|S|$.
+  \item (\code{ordered_interval_round_to_rank}) Any \code{OrderedIntervalAlphabet b D} with
+    widths $w(x) \ge \gamma > 0$ rounds via $r(x) = \lfloor a(x)/\gamma \rfloor$ to a
+    \code{RankedAlphabet b} of height $\lfloor D/\gamma \rfloor + 1$.
+  \item (\code{crt_glue_ranked}) For coprime moduli $b_1, b_2 > 1$ (using a custom terminating
+    extended Euclidean algorithm \code{extGcd}), CRT gluing yields a \code{RankedAlphabet (b1 * b2)}
+    of exact size $|S_1|\cdot|S_2|$ and \emph{additive} height $h_1 + h_2 - 1$.
+  \item (\code{ranked_word_power}) For any $m > 1$ and $k \ge 1$, length-$k$ base-$m^2$ words
+    over a \code{RankedAlphabet (m * m)} form a \code{RankedAlphabet (m^k * m^k)}
+    of size $|S|^k$ and height $h^k$ (via the exact square-divisibility lemma
+    $m^2 \mid t^2 \implies m \mid t$).
+  \item (\code{paley_chain_free_digit_lift}) For every prime $p$ (\code{IsPrime p}) and every
+    ranked chain $C \subseteq [0, p)$ of length $t > 0$, the Ruzsa free-digit lift
+    $\{s + p u : s \in C,\; 0 \le u < p\}$ forms a \code{RankedAlphabet (p * p)} of size $p\,t$
+    and height $t$.
+  \item (\code{amplify_to_every_N}) Given any \code{RankedAlphabet (m * m)} ($m > 1$) of size
+    $Q = |S| > 0$ and height $h$ satisfying $(m^2 h)^p \le Q^q$, for \emph{every} integer $N \ge 1$
+    there exists a literal square-difference-free subset $T \subseteq [0, N)$ with
+    $N^p \le (Q\,|T|)^q$ (encoding $|T| \ge N^{p/q}/Q$ without real numbers).
+  \item (\code{exp_beats_poly_nat}, \code{interval_moment_crt_theorem}) For all $0 < u < v$,
+    $C, d \in \NN$, there exists $K \in \NN$ with $C(K+1)^d u^K \le v^K$ (proved via a pure-$\NN$
+    Bernoulli doubling bound $2 u^u \le (u+1)^u \le v^u$). Consequently, any CRT block family
+    with strict rational budget surplus $\ge 1$ yields a fixed $Q > 0$ such that every $N \ge 1$
+    admits a square-difference-free subset $T \subseteq [0, N)$ with $N^p \le (Q\,|T|)^q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Pure-Kernel Instantiations and Controls; \code{SarkozyIntervalMomentCRT.lean}]
+\label{thm:p2_inst}
+In pure kernel (\code{0 native_decide}):
+\begin{enumerate}[label=(\alph*)]
+  \item (\code{six_paley_chains_valid}) The six Paley prime chains for
+    $p \in \{3, 7, 11, 31, 59, 103\}$ (lengths $2, 3, 4, 7, 9, 11$) have all forward differences in
+    $\mathrm{QR}_p$ and all backward differences outside $\mathrm{QR}_p$. Conversely, for
+    $p = 5 \equiv 1 \pmod{4}$ (\code{control_p2_paley_cycle_obstruction_mod_5}), $\{0,1\}$
+    forms a directed square-step $2$-cycle and admits no rank function.
+  \item (\code{control_p2_concrete_paley3_paley7_crt_sqdiff_free}) Instantiating
+    Theorem~\ref{thm:p2_crt}(a,c,e) on $p=3$ and $p=7$ constructs a literal square-difference-free
+    set $T \subseteq [0, 1764)$ of exact size $126$ (additive CRT height $2+3-1=4$).
+  \item All $32 \times 31 = 992$ ordered pairs ($193$ exact $2$-adic square-jump edges) of the
+    depth-$4$ binary first-return dictionary on grid $D = 10^6$ satisfy exact interval precedence
+    (\code{binary_d4_32_leaves_precedence_valid}), and the $7$-component rational budget sum
+    $15069/20000 = 0.75345$ strictly exceeds $\alpha = 75336/100000 = 0.75336 > 0.7531 > 0.7528$
+    (\code{seven_component_surplus_beats_krachun_and_07531}).
+  \item (\code{nine_component_4b_record_surplus}) The exact $9$-component rational budget sum
+    strictly exceeds $7580765968129/10^{13} > 758076588229/10^{12}$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar 3 (R367): All-Prime Cones and \texorpdfstring{$\AG(3,p)$}{AG(3,p)} Non-Isomorphism}
+\label{sec:pillar3}
+
+A subset $A \subseteq \AG(3,p) = \FF_p^3$ is \emph{line-free} if and only if its complement
+$B = \FF_p^3 \setminus A$ is an \emph{affine blocking set} intersecting every affine line of
+$\AG(3,p)$. For $\PG(2,p)$, Blokhuis~\cite{Blokhuis1994} proved every non-trivial $1$-fold blocking
+set has size at least $3(p+1)/2$, attained by R\'edei's projective triangle, while Ball and
+Blokhuis~\cite{BallBlokhuis1996} studied $2$-fold blocking sets (see also
+Elsholtz--F\"uhrer--F\"uredi~\cite{ElsholtzFuhrerFuredi2023} and K\'ov\'acs~\cite{Kovacs2026} for
+higher-dimensional line-free sets).
+
+\subsection{Universal All-Prime Projective Triangle and Two-Apex Cone Theorems}
+We prove three universal finite-geometry theorems purely from scratch (zero Mathlib) inside
+\code{Wave8Crowns/AG3EllipticAndTwoApexCones.lean}, using our custom \code{IsPrime} and
+\code{extGcd}.
+
+\begin{theorem}[All-Odd-Prime QNR Product Law and R\'edei Projective Triangle]
+\label{thm:p3_redei}
+Let $p$ be any odd prime (\code{IsPrime p}, $p \equiv 1 \pmod{2}$).
+\begin{enumerate}[label=(\alph*)]
+  \item (\code{qnr_mul_qnr_is_qr}) If $u, v \not\equiv 0 \pmod{p}$ are both quadratic
+    non-residues modulo $p$, then $u v$ is a quadratic residue modulo $p$ (proved via exact $2$-to-$1$
+    squaring on $\{1,\dots,(p-1)/2\}$ and equal-length duplicate-free list pigeonhole).
+  \item (\code{redei_projective_triangle_blocks_all_lines}) The R\'edei projective triangle
+    \[
+      T_{\mathrm{R\acute{e}dei}}(p)
+      = \{(1,0,0),(0,1,0),(0,0,1)\} \cup
+        \bigl\{(0,1,-s),\,(1,0,-s),\,(1,-s,0) \bmod p : s \in \mathrm{QR}_p\bigr\}
+    \]
+    of size $3(p+1)/2$ intersects every projective line $ax + by + cz \equiv 0 \pmod{p}$ in $\PG(2,p)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+If any of $a, b, c$ vanishes modulo $p$, the line contains a coordinate vertex. Otherwise let
+$s_1 = b c^{-1}$, $s_2 = a b^{-1}$, and $s_3 = a c^{-1} \equiv s_2 s_1 \pmod{p}$. If $s_1 \in \mathrm{QR}_p$
+or $s_2 \in \mathrm{QR}_p$, the line hits $(0,1,-s_1)$ or $(1,-s_2,0)$; if both are non-residues,
+Theorem~\ref{thm:p3_redei}(a) forces $s_3 \in \mathrm{QR}_p$, so the line hits $(1,0,-s_3)$.
+\end{proof}
+
+\begin{theorem}[All-Prime Single-Apex $2$-Blocker and Two-Apex Disjoint Cone Theorems]
+\label{thm:p3_cones}
+Let $p$ be any prime (\code{IsPrime p}).
+\begin{enumerate}[label=(\alph*)]
+  \item (\code{single_cone_of_2blocker_blocks_all_affine_lines}) If $T_2 \subseteq \PG(2,p)$
+    intersects every projective line in at least two projectively distinct points, then the affine
+    cone $C(0, T_2) = \{0\} \cup \{\lambda v : \lambda \in \FF_p^\times,\, v \in T_2\}$ blocks
+    every affine line in $\AG(3,p)$.
+  \item (\code{two_apex_cone_blocks_all_affine_lines}) For any apex $P \in \AG(3,p)$ and any
+    two projectively disjoint $1$-fold blocking sets $T_1, T_2 \subseteq \PG(2,p)$
+    ($\forall v_1 \in T_1, v_2 \in T_2,\; [v_1] \ne [v_2]$), the \emph{Two-Apex Cone}
+    $C(0, T_1) \cup C(P, T_2)$ blocks every affine line in $\AG(3,p)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch of (b)]
+Take any affine line $L = \{p_0 + t d\}$. If $L$ passes through $0$ or $P$, it hits an apex directly.
+Otherwise $L$ spans projective lines $\Pi_1 = \operatorname{span}(p_0, d)$ and
+$\Pi_2 = \operatorname{span}(p_0 - P, d)$. Since $T_1$ is a $1$-fold blocking set, some
+$[v_1] \in \Pi_1 \cap T_1$ exists; if $[v_1] \ne [d]$ then $L$ meets $C(0, T_1)$. If $[v_1] = [d]$,
+disjointness forces $[d] \notin T_2$, so the point $[v_2] \in \Pi_2 \cap T_2$ necessarily satisfies
+$[v_2] \ne [d]$, forcing $L$ to meet $C(P, T_2)$. Conversely,
+\code{control_p3_single_1blocker_cone_misses_parallel_line} shows a single-apex $1$-blocker
+cone misses parallel affine lines.
+\end{proof}
+
+\subsection{Pure-Kernel \texorpdfstring{$\AG(3,7)$}{AG(3,7)} Non-Isomorphism and Finite Witnesses}
+Balanced $O(\log N)$ binary trees in \code{AG3WitnessData.lean} and the companion file
+\code{AG3EllipticAndTwoApexCones.lean} certify four finite constructions directly inside the Lean
+kernel (\code{0 native_decide}), while \code{verify_wave8_crowns.py} independently checks every
+affine and projective line by brute force.
+
+\begin{theorem}[$\AGL(3,7)$ Structural Non-Uniqueness and Pure-Kernel Witnesses]
+\label{thm:p3_witnesses}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item In $\AG(3,7)$, the closed-form quadratic-norm surface \code{Elliptic(8)}
+    ($Q(x,y) = x^2 + 4y^2 \bmod 7$; $|A| = 228$) and the torus-symmetric set
+    \code{Torus(1,2,-1)} ($|A| = 228$) both block every one of the $2{,}793$ affine lines
+    (\code{ag3_7_both_block_all_lines}). Every affine plane of $\AG(3,7)$ meets
+    \code{Elliptic(8)} in at least $26$ points, whereas $\{z = 0\}$ meets
+    \code{Torus(1,2,-1)} in only $18$ points (\code{ag3_7_plane_separation}). By bijection
+    invariance (\code{countRange_eq_of_bijection}), \textbf{no} invertible affine map
+    $g \in \AGL(3,7)$ carries \code{Torus(1,2,-1)} to \code{Elliptic(8)} (theorem
+    \code{ag3_7_elliptic_nonisomorphic_torus_agl37}).
+  \item (\code{ag3_11_1020_pure_kernel_cert} and \code{m17_ag3_and_pg2_master_summary})
+    In $\AG(3,11)$, our $\mathrm{QuadScale} \times S_3$-invariant witness has exact size
+    $|A| = 1{,}020$ (matching the external \code{go6602} benchmark), verified in pure kernel via
+    $3$-generator invariance and $29 \times 25 = 725$ orbit-line representatives covering all
+    $16{,}093$ affine lines (all $16{,}093$ lines also brute-force checked in the exact oracle).
+  \item (\code{ag3_13_1744_pure_kernel_cert}, \code{pg2_13_38_2blocker_valid})
+    In $\AG(3,13)$, our $\{\pm 1\} \times C_3$-invariant witness has exact size $|A| = 1{,}744$,
+    verified via $2$-generator invariance and $63 \times 85 = 5{,}355$ orbit representatives covering
+    all $30{,}927$ affine lines. In $\PG(2,13)$, we certify a $C_3$-symmetric $38$-point $2$-fold
+    blocking set ($38 < 3 \cdot 13 = 39$, hitting all $183$ projective lines at least twice), which
+    by Theorem~\ref{thm:p3_cones}(a) yields a single-apex cone line-free set of size
+    $13^3 - 1 - 12 \cdot 38 = 1{,}740$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+Because an external construction (\code{go6602}) achieves $|A| = 1{,}752 > 1{,}744$ on $\AG(3,13)$,
+target \code{M17} remains honestly classified as \code{SPLIT}.
+\end{remark}
+
+\FloatBarrier
+
+\section{Pillar 4 (R368): Exact Sherali--Adams vs.\ Lasserre-1 Hierarchy on \texorpdfstring{$2$}{2}-Designs}
+\label{sec:pillar4}
+
+Lift-and-project hierarchies~\cite{SheraliAdams1990,Lasserre2001} are standard algorithmic tools for
+bounding independent sets in $k$-uniform hypergraphs such as affine lines or $k$-APs in $\FF_p^d$.
+In \code{Wave8Crowns/SheraliAdamsLasserreHierarchyFp.lean}, we evaluate all three first-stage
+relaxations ($\SA_1$, $\SA_2$, $\Las_1$) \emph{exactly} over \code{QRat} on arbitrary
+$2$-$(N, k, \lambda)$ designs (including every affine-line hypergraph in $\FF_p^d$ and every
+$k$-AP system forming a balanced $2$-design).
+
+\begin{theorem}[Exact $\SA_1$, $\SA_2$, $\Las_1$ Values and Universal Gap Identity]
+\label{thm:p4_sa}
+Let $\mathcal{H}$ be any $2$-$(N, k, \lambda)$ design ($k \ge 3$, $N \ge k$, $\lambda \ge 1$).
+\begin{enumerate}[label=(\alph*)]
+  \item (\code{sa1_exact_upper}, \code{sa1_primal_exact}) The exact level-$1$ Sherali--Adams
+    LP optimum is
+    \[
+      \SA_1(\mathcal{H}) = \frac{k-1}{k}\,N.
+    \]
+  \item (\code{sa2_exact_upper}, \code{sa2_primal_exact}) The exact level-$2$ Sherali--Adams
+    LP optimum is
+    \[
+      \SA_2(\mathcal{H}) = \frac{(k-1)^2}{k^2 - k + 1}\,N.
+    \]
+  \item (\code{lasserre1_exact_upper}, \code{lasserre1_primal_psd_exact}) With exact
+    Cauchy--Schwarz sum-of-squares PSD moment certificate
+    $\sum_i x_i \le \frac{k-2}{k-1}N + \frac{1}{k-1}$ (\code{cauchy_schwarz_list}), the exact
+    level-$1$ Lasserre SDP optimum is
+    \[
+      \Las_1(\mathcal{H}) = \frac{k-2}{k-1}\,N + \frac{1}{k-1}.
+    \]
+  \item (\code{universal_numerator_one_gap_identity}) For every $k \ge 3$, the asymptotic
+    density gap between $\SA_2$ and $\Las_1$ has universal numerator $1$:
+    \[
+      \frac{(k-1)^2}{k^2 - k + 1} - \frac{k-2}{k-1} = \frac{1}{(k-1)(k^2 - k + 1)}.
+    \]
+  \item (\code{strict_three_level_separation}, \code{constant_density_integrality_gap_barrier})
+    For all $k \ge 3$ and $N > k^2 - k + 1$, the three relaxations strictly separate:
+    \[
+      \Las_1(\mathcal{H}) < \SA_2(\mathcal{H}) < \SA_1(\mathcal{H}),
+    \]
+    yet all three stay bounded below by the constant density $\frac{k-2}{k-1} N$ as $N \to \infty$
+    (constant-density integrality-gap barrier against vanishing-density Szemer\'edi bounds).
+  \item (\code{separation_F3_sq_3ap}, \code{separation_F5_sq_4ap}, \code{separation_F7_sq_5ap},
+    \code{all_prime_fp2_pm1_ap_strict_gap})
+    Explicitly: on $\FF_3^2$ ($3$-APs), $5 < \frac{36}{7} < 6$; on $\FF_5^2$ ($4$-APs),
+    $17 < \frac{225}{13} < \frac{75}{4}$; on $\FF_7^2$ ($5$-APs),
+    $37 < \frac{784}{21} < \frac{196}{5}$; and for every prime $p \ge 5$, $(p-1)$-APs in $\FF_p^2$
+    obey strict three-level separation since $p^2 > (p-1)^2 - (p-1) + 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Exact Threshold Sharpness]
+The threshold $N > k^2 - k + 1$ in Theorem~\ref{thm:p4_sa}(e) is exact: on the Fano plane
+$2$-$(7, 3, 1)$ ($N = 7 = k^2 - k + 1$, \code{control_p4_fano_threshold_exact_equality}),
+$\SA_2 = \frac{4}{7}\cdot 7 = 4 = \frac{1}{2}\cdot 7 + \frac{1}{2} = \Las_1$, while for
+$N = 6 < 7$ (\code{control_p4_below_threshold_sa2_beats_lasserre1}),
+$\SA_2 = \frac{24}{7} < \frac{7}{2} = \Las_1$ strictly reverses the inequality.
+\end{remark}
+
+\FloatBarrier
+
+\section{Lean~4.36.0 Verification Architecture and Independent Oracle Replay}
+\label{sec:verification}
+
+The repository \code{0thernes/erdos-142-dp1-behrend-sarkozy-crt-ag3-and-sa-duals} builds under
+pinned Lean~\code{v4.36.0} with \emph{zero external dependencies} (zero Mathlib) and strict
+compiler settings (\code{autoImplicit = false}, \code{warningAsError = true}). Every proof module
+satisfies the following six-point audit:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Zero-warning build:} \code{lake build} compiles all $10$ Lean files ($23$ Lake jobs)
+    with $0$ warnings.
+  \item \textbf{Independent fresh kernel replay:} running \code{leanchecker --fresh} via
+    \code{lake env} on \code{Wave8Crowns} re-checks every compiled environment constant from
+    scratch with exit code $0$.
+  \item \textbf{Static and dynamic axiom audit:} \code{scripts/audit_lean_suite.py} scans all
+    $10$ \code{.lean} files (confirming $0$ occurrences of \code{sorry}, \code{admit},
+    \code{native_decide}, \code{axiom}, \code{unsafe}, \code{partial def}, \code{@[extern]},
+    \code{@[implemented_by]}) and confirms that all $66/66$ declarations in \code{VerifyAxioms.lean}
+    depend strictly on subsets of $\{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$
+    (with $3$ pure-kernel $\AG(3,7)$ certificates depending on zero axioms).
+  \item \textbf{Live negative Lean tamper test:} \code{scripts/audit_lean_suite.py} compiles a
+    temporary false proposition against \code{Wave8Crowns} and asserts non-zero exit code.
+  \item \textbf{Non-vacuity and sharp negative controls:} \code{Wave8Crowns/NonVacuityAndControls.lean}
+    instantiates concrete witnesses and sharp boundary counterexamples for all four pillars.
+  \item \textbf{AST zero-float, zero-\code{ast.Div} Python oracle:}
+    \code{scripts/verify_wave8_crowns.py} parses its own Python AST to enforce zero floats and
+    zero \code{/} divisions, then independently replays all four pillars from raw JSON witnesses---including
+    brute-force verification of all $2{,}793$ lines of $\AG(3,7)$, all $16{,}093$ lines of $\AG(3,11)$,
+    all $30{,}927$ lines of $\AG(3,13)$, all $183$ lines of $\PG(2,13)$, and live tamper detection.
+\end{enumerate}
+
+\FloatBarrier
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

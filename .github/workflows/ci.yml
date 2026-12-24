@@ -1,0 +1,37 @@
+name: Verify Lean 4.36.0 Suite & Exact Oracle
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean-and-oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Build Wave8Crowns & VerifyAxioms (zero Mathlib, warningAsError=true)
+        run: lake build
+
+      - name: Independent kernel check (leanchecker --fresh)
+        run: lake env leanchecker --fresh Wave8Crowns
+
+      - name: Static, dynamic #print axioms, and live negative Lean tamper audit
+        run: python3 scripts/audit_lean_suite.py
+
+      - name: Independent AST zero-float, zero-ast.Div exact rational oracle
+        run: python3 scripts/verify_wave8_crowns.py
+
+      - name: Verify SHA-256 manifest
+        run: sha256sum -c CHECKSUMS.sha256

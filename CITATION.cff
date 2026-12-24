@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, oracle, or monograph, please cite it using the metadata below."
+type: software
+title: "Curvature-Sound DP1 Behrend Bounds, Zero-Mathlib Interval-Moment CRT Sárközy Amplification, AG(3,p) Non-Isomorphism & Two-Apex Cones, and Sherali–Adams vs. Lasserre-1 Barriers"
+version: 1.0.0
+date-released: 2026-12-24
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+repository-code: "https://github.com/0thernes/erdos-142-dp1-behrend-sarkozy-crt-ag3-and-sa-duals"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - additive combinatorics
+  - Behrend construction
+  - Furstenberg-Sarkozy theorem
+  - finite affine geometry
+  - Sherali-Adams hierarchy
+  - Lasserre hierarchy
+  - Erdos problem 142

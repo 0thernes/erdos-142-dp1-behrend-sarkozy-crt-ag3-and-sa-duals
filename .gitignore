@@ -1,0 +1,12 @@
+.lake/
+paper/build/
+paper/out/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,88 @@
+'Wave8Crowns.DropAffineCert.m09_prefs_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineCert.m09_skyline_and_state_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineCert.m09_partitions_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineCert.m09_all_L_cells_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineCert.m09_all_H_cells_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineCert.m09_fg_aux_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineDP1.quadratic_secant_curvature_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineDP1.trapezoidal_quadratic_curvature_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Crowns.DropAffineDP1.notch_hyperbola_tangent_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineDP1.pwl_midpoint_sum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineDP1.qRatEnv_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineDP1.qRatEnv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineDP1.pRatPot_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineDP1.behrend_shell_3ap_free_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.DropAffineDP1.m09_log2_strictly_beats_cir2026_and_sb2026' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Crowns.DropAffineDP1.m09_sovereign_crown_takeover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SarkozyCRT.reverse_rank_sqdiff_free' depends on axioms: [propext, Quot.sound]
+'Wave8Crowns.SarkozyCRT.ordered_interval_round_to_rank' depends on axioms: [propext, Quot.sound]
+'Wave8Crowns.SarkozyCRT.exists_mod_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SarkozyCRT.crt_glue_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SarkozyCRT.ranked_square_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SarkozyCRT.ranked_word_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SarkozyCRT.amplify_to_every_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SarkozyCRT.paley_chain_free_digit_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SarkozyCRT.exp_beats_poly_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SarkozyCRT.interval_moment_crt_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SarkozyCRT.six_paley_chains_valid' depends on axioms: [propext]
+'Wave8Crowns.SarkozyCRT.binary_d4_32_leaves_precedence_valid' depends on axioms: [propext]
+'Wave8Crowns.SarkozyCRT.seven_component_surplus_beats_krachun_and_07531' depends on axioms: [propext, Quot.sound]
+'Wave8Crowns.SarkozyCRT.nine_component_4b_record_surplus' depends on axioms: [propext, Quot.sound]
+'Wave8Crowns.AG3Geometry.qnr_mul_qnr_is_qr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.AG3Geometry.redei_projective_triangle_blocks_all_lines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Crowns.AG3Geometry.single_cone_of_2blocker_blocks_all_affine_lines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Crowns.AG3Geometry.two_apex_cone_blocks_all_affine_lines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Crowns.AG3Geometry.countRange_eq_of_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.AG3Geometry.ag3_7_elliptic_nonisomorphic_torus_agl37' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Crowns.AG3Geometry.m17_ag3_and_pg2_master_summary' depends on axioms: [propext]
+'Wave8Crowns.AG3Data.ag3_witness_cards' does not depend on any axioms
+'Wave8Crowns.AG3Data.ag3_7_both_block_all_lines' does not depend on any axioms
+'Wave8Crowns.AG3Data.ag3_7_plane_separation' does not depend on any axioms
+'Wave8Crowns.AG3Data.ag3_11_1020_pure_kernel_cert' depends on axioms: [propext]
+'Wave8Crowns.AG3Data.ag3_13_1744_pure_kernel_cert' depends on axioms: [propext]
+'Wave8Crowns.AG3Data.pg2_13_38_2blocker_valid' depends on axioms: [propext]
+'Wave8Crowns.SheraliAdamsLasserre.cauchy_schwarz_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.sa1_exact_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.sa1_primal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.sa2_exact_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.sa2_primal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.lasserre1_exact_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.lasserre1_primal_psd_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.universal_numerator_one_gap_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.strict_three_level_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.constant_density_integrality_gap_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.separation_F3_sq_3ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.separation_F5_sq_4ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.separation_F7_sq_5ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Crowns.SheraliAdamsLasserre.all_prime_fp2_pm1_ap_strict_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Crowns.Controls.control_p1_secant_sharp_equality' depends on axioms: [propext, Quot.sound]
+'Wave8Crowns.Controls.control_p1_without_sphere_has_3ap' depends on axioms: [propext, Quot.sound]
+'Wave8Crowns.Controls.isPrime_3' depends on axioms: [propext, Quot.sound]
+'Wave8Crowns.Controls.isPrime_7' depends on axioms: [propext, Quot.sound]
+'Wave8Crowns.Controls.control_p2_concrete_paley3_paley7_crt_sqdiff_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Crowns.Controls.control_p2_paley_cycle_obstruction_mod_5' depends on axioms: [propext, Quot.sound]
+'Wave8Crowns.Controls.control_p3_single_1blocker_cone_misses_parallel_line' depends on axioms: [propext, Quot.sound]
+'Wave8Crowns.Controls.control_p4_fano_threshold_exact_equality' depends on axioms: [propext, Quot.sound]
+'Wave8Crowns.Controls.control_p4_below_threshold_sa2_beats_lasserre1' depends on axioms: [propext, Quot.sound]

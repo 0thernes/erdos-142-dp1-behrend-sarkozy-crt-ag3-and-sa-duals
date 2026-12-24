@@ -1,0 +1,13 @@
+name = "erdos_142_wave8_crowns"
+version = "1.0.0"
+defaultTargets = ["Wave8Crowns", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Wave8Crowns"
+
+[[lean_lib]]
+name = "VerifyAxioms"
