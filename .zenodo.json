@@ -1,0 +1,37 @@
+{
+  "title": "Curvature-Sound DP1 Behrend Bounds, Zero-Mathlib Interval-Moment CRT Sarkozy Amplification, AG(3,p) Non-Isomorphism & Two-Apex Cones, and Sherali-Adams vs. Lasserre-1 Barriers",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-24",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "description": "Zero-Mathlib Lean 4.36.0 four-pillar Wave-8 Sovereign Conquest Suite (10 Lean files, 6,279 lines, 162 proved theorems/lemmas, 384 declarations, 66/66 audited declarations strictly within [propext, Classical.choice, Quot.sound] with 3 zero-axiom certificates, 9 non-vacuity & adversarial controls, Ubuntu CI #51483708506 SUCCESS, DigiCert RFC 3161 TSA fe4c8419, SWH swh:1:snp:54ad163debc3a234d1bb21f6c6f49bd1d1988022, 8-page 0-warning Tectonic AMS-LaTeX monograph) closing four targets surrounding Erdos Problem #142 (R365-R368): (1) M09 CROWN TAKEOVER (flips M09 SPLIT -> #1 OUTRIGHT): 453-knot curvature-sound DP1 sub-eigenvector certification (K=320, K_aux=640, 530x smaller than [Cir2026]'s 240,000-bin DP0) pure-kernel certifying lambda_cert = 5605769/10^7 => C_2 < 2.584595* < 2.584613* < C_2([Cir2026]) < 2.585685* ([SB2026]), plus exact QRat secant/trapezoidal curvature bounds, notch hyperbola dominance, convex rational drop-state potentials, and Behrend Euclidean-sphere 3-AP-free extraction; (2) M30 Zero-Mathlib Interval-Moment CRT Sarkozy Amplification Framework (lem:reverse through thm:criterion, pure-Nat Bernoulli exponential beats polynomial) + pure-kernel 6 Paley prime chains (3,7,11,31,59,103), 32-leaf depth-4 binary first-return dictionary (193 2-adic edges, alpha = 0.75336 > 0.7531 > 0.7528), and 9-component 0.7580765968129* rational budget surplus; (3) M17 universal all-odd-prime QNR product law & Redei projective triangle (3(p+1)/2), all-prime Single-Apex 2-Blocker & Two-Apex Disjoint Cone blocking theorems, pure-kernel proof that AG(3,7) Elliptic(8) (228 pts, min plane >= 26) and Torus(1,2,-1) (228 pts, z=0 plane = 18) are non-isomorphic under ALL of AGL(3,7), pure-kernel AG(3,11) = 1,020 (matching go6602), AG(3,13) = 1,744, and PG(2,13) 38-pt 2-fold blocking set (38 < 39, 1,740-pt cone); (4) B23 exact primal+dual SA_1, SA_2, Lasserre_1 on every 2-(N,k,lambda) design, universal numerator-1 gap 1/((k-1)(k^2-k+1)), sharp three-level separation Lasserre_1 < SA_2 < SA_1 iff N > k^2-k+1 (equality on Fano N=7, k=3; reversal at N=6), constant-density integrality-gap barrier, and all-prime p >= 5 F_p^2 (p-1)-AP strict gap. AI-assisted independent research; not externally peer reviewed.",
+  "keywords": [
+    "Erdős Problem #142",
+    "progression-free sets",
+    "additive combinatorics",
+    "Lean 4",
+    "formal verification",
+    "0thernes 0TH-2026-106"
+  ],
+  "notes": "Master Research Archive ID: 0TH-2026-106 (https://github.com/0thernes/0thernes-research-archive). Independent research preprint; not externally peer reviewed; AI-assisted under human direction.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/erdos-142-dp1-behrend-sarkozy-crt-ag3-and-sa-duals/releases/tag/v1.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://archive.softwareheritage.org/swh:1:snp:54ad163debc3a234d1bb21f6c6f49bd1d1988022",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    }
+  ]
+}
